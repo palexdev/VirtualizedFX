@@ -386,6 +386,8 @@ public class VFXGridManager<T, C extends VFXCell<T>> {
         int nColumns = helper.maxColumns();
         IntegerRange rowsRange = helper.rowsRange();
         IntegerRange columnsRange = helper.columnsRange();
+        if (!rangeCheck(rowsRange, columnsRange, true, true)) return;
+
         Set<Integer> remaining = new LinkedHashSet<>();
         VFXGridState<T, C> newState = new VFXGridState<>(grid, rowsRange, columnsRange);
 
