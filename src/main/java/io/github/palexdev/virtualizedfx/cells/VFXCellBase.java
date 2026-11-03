@@ -215,7 +215,7 @@ public abstract class VFXCellBase<T> extends MFXControl implements VFXCell<T> {
     //================================================================================
 
     /// @see #onCreated(VFXContext)
-    protected VFXContext<T> context() {
+    public VFXContext<T> context() {
         return context;
     }
 
