@@ -35,6 +35,7 @@ import io.github.palexdev.mfxcore.controls.MFXControl;
 import io.github.palexdev.mfxcore.controls.MFXSkinBase;
 import io.github.palexdev.mfxcore.utils.fx.PropUtils;
 import io.github.palexdev.mfxcore.utils.fx.StyleUtils;
+import io.github.palexdev.virtualizedfx.base.VFXAutoScroller;
 import io.github.palexdev.virtualizedfx.base.VFXContainer;
 import io.github.palexdev.virtualizedfx.base.VFXContext;
 import io.github.palexdev.virtualizedfx.base.VFXScrollable;
@@ -140,6 +141,7 @@ public class VFXList<T, C extends VFXCell<T>> extends MFXControl
     //================================================================================
 
     private final VFXContext<T> context = new VFXContext<>(this);
+    private final VFXAutoScroller autoScroller = new VFXAutoScroller(this);
 
     private final VFXCellsCache<T, C> cache;
     private final ListProperty<T> items = new SimpleListProperty<>(FXCollections.observableArrayList()) {
@@ -761,6 +763,11 @@ public class VFXList<T, C extends VFXCell<T>> extends MFXControl
 
     protected void setNeedsViewportLayout(boolean needsViewportLayout) {
         this.needsViewportLayout.set(needsViewportLayout);
+    }
+
+    @Override
+    public VFXAutoScroller autoScroller() {
+        return autoScroller;
     }
 
     @Override

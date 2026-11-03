@@ -160,6 +160,9 @@ public interface VFXContainer<T> {
         bufferSizeProperty().set(bufferSize);
     }
 
+    /// @return the [VFXAutoScroller] installed on this container
+    VFXAutoScroller autoScroller();
+
     /// @return the [VFXContext] object that carries the virtualized container's instance and
     /// additional external services that may be needed/used by the cells.
     VFXContext<T> context();

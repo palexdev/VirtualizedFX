@@ -36,6 +36,7 @@ import io.github.palexdev.mfxcore.controls.MFXSkinBase;
 import io.github.palexdev.mfxcore.utils.NumberUtils;
 import io.github.palexdev.mfxcore.utils.fx.PropUtils;
 import io.github.palexdev.mfxcore.utils.fx.StyleUtils;
+import io.github.palexdev.virtualizedfx.base.VFXAutoScroller;
 import io.github.palexdev.virtualizedfx.base.VFXContainer;
 import io.github.palexdev.virtualizedfx.base.VFXContext;
 import io.github.palexdev.virtualizedfx.base.VFXScrollable;
@@ -61,6 +62,7 @@ import javafx.collections.ObservableList;
 import javafx.css.CssMetaData;
 import javafx.css.Styleable;
 import javafx.css.StyleablePropertyFactory;
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.Node;
 import javafx.scene.shape.Rectangle;
@@ -186,6 +188,7 @@ public class VFXTable<T> extends MFXControl implements VFXContainer<T>, VFXScrol
     //================================================================================
 
     private final VFXContext<T> context = new VFXContext<>(this);
+    private final VFXAutoScroller autoScroller = new VFXAutoScroller(this);
 
     private final ListProperty<T> items = new SimpleListProperty<>() {
         @Override
@@ -291,6 +294,7 @@ public class VFXTable<T> extends MFXControl implements VFXContainer<T>, VFXScrol
     private void init() {
         setRowsFactory(defaultRowsFactory());
         setHelperFactory(defaultHelperFactory());
+        autoScroller.viewportInsetsProperty().bind(columnsSize.map(s -> new Insets(s.height(), 0, 0, 0)));
 
         manager = requireNonNull(createManager(), "Table's manager cannot be null!");
         manager.install();
@@ -886,6 +890,11 @@ public class VFXTable<T> extends MFXControl implements VFXContainer<T>, VFXScrol
     //================================================================================
     // Getters/Setters
     //================================================================================
+
+    @Override
+    public VFXAutoScroller autoScroller() {
+        return autoScroller;
+    }
 
     @Override
     public VFXContext<T> context() {
