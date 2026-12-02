@@ -157,6 +157,7 @@ public class VFXScrollPane extends MFXControl {
 
     private void init() {
         getStylesheets().add(VFXResources.loadResource("VFXScrollPane.css"));
+        PseudoClasses.setOn(this, "compact", isCompact());
 
         setVMin(0.0);
         setVMax(1.0);
