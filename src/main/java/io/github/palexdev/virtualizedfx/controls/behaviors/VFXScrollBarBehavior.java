@@ -417,8 +417,10 @@ public class VFXScrollBarBehavior extends MFXBehavior<VFXScrollBar> {
         // Delta > 0: Decreasing
         // Delta < 0: Increasing
         int mul = getAndSetScrollDirection(delta < 0);
+        double multiplier = (bar.getOrientation() == Orientation.VERTICAL) ? se.getMultiplierY() : se.getMultiplierX();
+        double increment = bar.getUnitIncrement() * ((multiplier > 0) ? Math.abs(delta) / multiplier : 1);
         if (bar.isSmoothScroll()) {
-            double deltaVal = bar.getValue() - (bar.getValue() + bar.getUnitIncrement() * -mul);
+            double deltaVal = bar.getValue() - (bar.getValue() + increment * -mul);
             Animation mt = withMomentum(deltaVal, SMOOTH_SCROLL_DURATION)
                 .setOnUpdate(u -> bar.setValue(bar.getValue() + u))
                 .setInterpolatorFluent(Motion.EASE);
@@ -426,7 +428,7 @@ public class VFXScrollBarBehavior extends MFXBehavior<VFXScrollBar> {
             smoothScrollAnimations.add(mt);
             mt.play();
         } else {
-            bar.setValue(bar.getValue() + bar.getUnitIncrement() * mul);
+            bar.setValue(bar.getValue() + increment * mul);
         }
         callback.run();
     }
