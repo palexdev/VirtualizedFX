@@ -256,7 +256,7 @@ public class VFXScrollPaneSkin extends MFXSkinBase<VFXScrollPane> {
                     double cw = getContentBounds().width();
                     double vw = getViewportSize().width();
                     double maxScroll = Math.max(0, cw - vw);
-                    return -maxScroll * hBar.getValue();
+                    return snapPositionX(-maxScroll * hBar.getValue());
                 })
                 .addSources(newContent.layoutBoundsProperty(), viewport.widthProperty(), viewport.paddingProperty())
                 .addSources(hBar.valueProperty())
@@ -267,7 +267,7 @@ public class VFXScrollPaneSkin extends MFXSkinBase<VFXScrollPane> {
                     double ch = getContentBounds().height();
                     double vh = getViewportSize().height();
                     double maxScroll = Math.max(0, ch - vh);
-                    return -maxScroll * vBar.getValue();
+                    return snapPositionY(-maxScroll * vBar.getValue());
                 })
                 .addSources(newContent.layoutBoundsProperty(), viewport.heightProperty(), viewport.paddingProperty())
                 .addSources(vBar.valueProperty())
